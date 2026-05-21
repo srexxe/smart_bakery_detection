@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+tickets/*.pdf
+yolov5/
+models/*.pth
+models/*.onnx
+.pytest_cache/
+Thumbs.db
+.DS_Store

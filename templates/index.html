@@ -1,0 +1,430 @@
+<!--este es el preliminar-->
+<!--AQUI FUNCIONA DE MARAVILLA-->
+<!--aqui ya no ha nada que pueda perjudicar-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bakery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%; /* El cuerpo ocupa todo el ancho de la pantalla */
+            height: 250vh; /* Estaba en 270vh o 250vh Establece la altura al 100% de la ventana */
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Cambiado a center */
+            background-image: url('../static/images/fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-direction: column; /* Organiza elementos verticalmente */
+            overflow-x: hidden; /* Evita el desbordamiento horizontal */
+        }
+
+        @font-face {
+            font-family: 'RotisSansSerifBold';
+            src: url('../static/fonts/RotisSansSerif-Bold.woff') format('woff');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        .rectangle {
+            position: relative;
+            width: 100vw;
+            height: 150px;
+            background-color: rgba(0, 0, 0, .7);
+            border: 2px solid #F5C560;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 5px; /* Ajustado para espacio arriba */
+        }
+
+        .circle {
+            position: absolute;
+            width: 265px;
+            height: 265px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, .75);
+            border: 3px solid #96691B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle img {
+            position: absolute;
+            top: 5%;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 230px;
+            height: auto;
+            z-index: 1;
+        }
+
+        .large-rectangle {
+            position: relative;
+            width: 680px;
+            height: 630px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(150, 105, 27, 0.4)); 
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px; /* Espacio entre rectángulos */
+            flex-direction: column;
+        }
+
+        .small-rectangle {
+            position: absolute;
+            width: 450px; /*500 y 300*/
+            height: 480px;
+            background: radial-gradient(circle, #FFFFFF, #795B21);
+            border: 5px solid #663D04;
+            border-radius: 40px;
+            top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .center-image {
+            position: absolute;
+            width: 300px; /*estaba en 230px*/
+            height: auto;
+            opacity: 0.3;
+            z-index: 1;
+            cursor: pointer; /* Para que el cursor cambie cuando se pase por encima */
+        }
+
+        .button-container {
+            position: relative;
+            display: flex;
+            gap: 25px; /* Espacio entre los botones */
+            top: 300px;
+        }
+
+        .button-container button {
+            width: 245px;
+            height: 60px;
+            background-color: #663D04;
+            border: 4px solid #000;
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'RotisSansSerifBold', sans-serif;
+            font-weight: bold;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .button-container button:hover {
+            background-color: #e0a74b; /* Color de hover para los botones */
+        }
+
+        /*Rectangulo 3 jajajajajajaja ajajajaj ajajajajj jajajaj*/
+        .additional-rectangle {
+            position: relative;
+            width: 630px;
+            height: 500px; /*estaba en 600*/
+            background: radial-gradient(circle, #FFFFFF 0%, #FFEBC5 100%);
+            border: 4px solid #663D04;
+            border-radius: 10px;
+            margin-top: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+
+        .rectangle-title {
+            font-family: 'RotisSansSerifBold', sans-serif;
+            font-weight: bold;
+            font-size: 45px;
+            color: #000;
+            text-align: center;
+            margin-bottom: 5px;
+            position: relative;
+            top: -20px;
+        }
+
+        #datos {
+            position: absolute;
+            top: 50%; /* Centra verticalmente */
+            left: 50%; /* Centra horizontalmente */
+            transform: translate(-50%, -50%); /* Ajusta la posición al centro de #rectangulo2 */
+            z-index: 1; /* Coloca #datos sobre la imagen */
+            min-height: 150px;
+            min-width: 60%; /* Ajusta el ancho del contenedor según prefieras */
+            padding: 10px;
+            border-radius: 8px;
+
+            /* Para centrar el contenido y alinear el texto */
+            font-family: 'RotisSansSerifBold', sans-serif;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Alinea el contenido a la izquierda */
+            justify-content: center;
+            text-align: left; /* Alinea el texto a la izquierda */
+            font-size: 1.5em;
+        }
+
+        .center-image-datos {
+            position: relative;
+            width: 550px;
+            height: auto;
+            opacity: 0.2;
+            z-index: 1; /* Asegura que la imagen esté detrás de los datos */
+            display: block;
+            margin: 0 auto; /* Centra la imagen horizontalmente */
+            top: -20px;
+        }
+
+        .additional-rectangle .button-container {
+            position: relative;
+            display: flex;
+            gap: 10px;
+            top: 40px; /* Ajustado para separar un poco los botones del contenido */
+            z-index: 1; /* Coloca los botones debajo del contenedor de datos */
+            min-height: 100px; /* Evita que los botones se desplacen hacia arriba si el contenido se expande */
+            justify-content: center; /* Asegura que los botones estén centrados */
+        }
+
+        .additional-rectangle .button-container .register-button {
+            width: 250px; /* Tamaño más grande para el botón "Registrar" */
+            height: 65px;
+            background-color: #663D04;
+            border: 4px solid #000;
+            border-radius: 30px;
+            color: #FFF;
+            font-family: 'RotisSansSerifBold', sans-serif;
+            font-weight: bold;
+            font-size: 30px;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .additional-rectangle .button-container .print-button {
+            width: 100px; /* Tamaño más pequeño para el botón "Btn 2" */
+            height: 65px;
+            background-color: #96691B;
+            border: 4px solid #000;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            opacity: 0.5;
+        }
+
+        .additional-rectangle .button-container .print-button img {
+            width: 50px; /* Tamaño ajustado de la imagen */
+            height: auto;
+        }
+
+        .additional-rectangle .button-container .register-button:hover,
+        .additional-rectangle .button-container .print-button:hover {
+            background-color: #e0a74b; /* Color de hover para ambos botones */
+        }
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="rectangle">
+        <div class="circle">
+            <img src="../static/images/logo.png" alt="Imagen en el círculo">
+        </div>
+    </div>
+
+    <div class="large-rectangle">
+        <div class="small-rectangle">
+            <img id="vistaPrevia" src="../static/images/camara.png" alt="CenterImg" class="center-image" onclick="document.getElementById('inputImagen').click();">
+            <input type="file" id="inputImagen" accept="image/*" onchange="mostrarVistaPrevia()" style="display:none;"><br>
+            <div class="button-container">
+                <button id="btnVenta" onclick="enviarImagen('venta')">Vender</button>
+                <button id="btnCompra" onclick="enviarImagen('compra')">Abastecer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="additional-rectangle" id="rectangulo2">
+        <h2 class="rectangle-title">Datos</h2>
+        <img src="../static/images/logo1.png" alt="CenterImg2" class="center-image-datos">
+        <div id="datos"></div>
+        <div class="button-container">
+            <button class="register-button" id="btnRegistrar" onclick="registrarDatos()" disabled>Registrar</button>
+            <button class="print-button" id="btnImpTicket" onclick="imprimirTicket()" disabled>
+                <img src="../static/images/print.png" alt="IconP">
+            </button>
+            <button class="register-button" id="btnLimpiar" onclick="limpiarDatos()" style="visibility: none;">Limpiar</button>
+        </div>
+    </div>
+
+    <script>
+        let tipoOperacion = "";
+        let operacionRegistrada = false;
+    
+        function mostrarVistaPrevia() {
+            const input = document.getElementById('inputImagen');
+            const vistaPrevia = document.getElementById('vistaPrevia');
+    
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    vistaPrevia.src = e.target.result;  // Asigna la imagen al src del elemento <img>
+                    vistaPrevia.style.opacity = 1;      // Aumenta la opacidad cuando se carga una imagen personalizada
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                // Restaura la imagen y la opacidad a la predeterminada si se elimina la imagen personalizada
+                vistaPrevia.src = "../static/images/camara.png";
+                vistaPrevia.style.opacity = 0.3;
+            }
+        }
+    
+        function enviarImagen(tipo) {
+            tipoOperacion = tipo;
+            const input = document.getElementById('inputImagen');
+            if (input.files.length === 0) {
+                alert("Por favor, selecciona una imagen.");
+                return;
+            }
+    
+            // Deshabilitar el botón de la operación opuesta
+            if (tipo === 'compra') {
+                document.getElementById('btnVenta').style.opacity = 0.5
+                document.getElementById('btnVenta').disabled = true;
+            } else {
+                document.getElementById('btnCompra').style.opacity = 0.5
+                document.getElementById('btnCompra').disabled = true;
+            }
+    
+            // Deshabilitar botones de operación para evitar seleccionar más de uno
+            document.getElementById('btnRegistrar').disabled = true;  // Deshabilitar botón de registrar hasta procesar imagen
+    
+            const formData = new FormData();
+            formData.append('imagen', input.files[0]);
+            formData.append('tipo', tipo);
+    
+            fetch('/agregar_imagen', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Limpiar datos de la operación previa antes de mostrar los nuevos
+                document.getElementById('datos').innerHTML = ''; // Limpiar los datos previos
+    
+                // Mostrar los datos obtenidos de la imagen
+                document.getElementById('rectangulo2').style.display = 'block';
+                let html = "<ul>";
+                for (const [pan, cantidad] of Object.entries(data.conteo)) {
+                    html += `<li>${pan}: ${cantidad}</li>`;
+                }
+                html += `</ul><strong>TOTAL: $${data.total}</strong>`;
+                document.getElementById('datos').innerHTML = html;
+                
+                // Habilitar el botón de registrar operación
+                document.getElementById('btnRegistrar').disabled = false;
+                document.getElementById('btnLimpiar').style.visibility = 'visible';
+                //document.getElementById('btnLimpiar').style.display = 'inline';  // Mostrar botón limpiar
+                //Volver transparencia
+                document.getElementById('btnRegistrar').style.opacity = 1.0
+                document.getElementById('btnLimpiar').style.opacity = 1.0;
+
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    
+        function registrarDatos() {
+            fetch('/registrar_operacion', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Operación registrada con folio: ${data.folio}`);
+                        operacionRegistrada = true;  // Marcar la operación como registrada
+                        document.getElementById('btnImpTicket').disabled = false;  // Habilitar el botón "Imprimir Ticket"
+                        document.getElementById('btnImpTicket').style.opacity = 1.0;
+
+                        document.getElementById('btnRegistrar').disabled = true;
+                        document.getElementById('btnRegistrar').style.opacity = 0.5;
+                    } else {
+                        alert(`Error: ${data.error}`);
+                    }
+                    // Los datos se mantienen visibles hasta que se imprima el ticket
+                })
+                .catch(error => console.error('Error al registrar la operación:', error));
+        }
+    
+        function imprimirTicket() {
+            fetch('/generar_ticket')
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = 'ticket.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                // Restablecer la imagen predeterminada y limpiar datos
+                limpiarDatos(); 
+                //restablecerImagenPredeterminada();  // Restablecer imagen predeterminada
+            })
+            .catch(error => console.error('Error al generar el ticket:', error));
+        }
+    
+        function limpiarDatos() {
+            // Restablecer elementos en la interfaz
+            document.getElementById('inputImagen').value = '';
+            restablecerImagenPredeterminada();
+            //document.getElementById('vistaPrevia').src = "../static/images/camara.png";
+            document.getElementById('datos').innerHTML = '';
+            //document.getElementById('rectangulo2').style.display = 'none';
+            document.getElementById('btnImpTicket').disabled = true;
+            //document.getElementById('btnLimpiar').style.display = 'none'; // Ocultar botón limpiar
+            //document.getElementById('btnLimpiar').style.visibility = 'hidden';
+            document.getElementById('btnRegistrar').disabled = true;
+            // Habilitar ambos botones de operación
+            document.getElementById('btnCompra').disabled = false;
+            document.getElementById('btnVenta').disabled = false;
+            operacionRegistrada = false;  // Resetear el estado de la operación
+
+            //Resetear opacidad
+            document.getElementById('btnVenta').style.opacity = 1.0;
+            document.getElementById('btnCompra').style.opacity = 1.0;
+
+            document.getElementById('btnRegistrar').style.opacity = 0.5;
+            document.getElementById('btnLimpiar').style.opacity = 0.5;
+            document.getElementById('btnImpTicket').style.opacity = 0.5;
+    
+            // Enviar solicitud para resetear los datos del servidor
+            fetch('/resetear_datos', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Datos del servidor reseteados', data);  // Verifica que la respuesta esté llegando
+                })
+                .catch(error => console.error('Error al resetear datos:', error));
+        }
+    
+        function restablecerImagenPredeterminada() {
+            const vistaPrevia = document.getElementById('vistaPrevia');
+            vistaPrevia.src = '../static/images/camara.png';  // Restablece la imagen predeterminada
+            vistaPrevia.style.opacity = 0.3;
+        }
+
+    </script>
+
+</body>
+</html>
+    
